@@ -188,6 +188,26 @@ input[type=range]::-moz-range-thumb{width:46px;height:46px;border-radius:50%;bac
 .carback .msg{position:absolute;left:0;right:0;bottom:-80px;text-align:center;font-size:36px;font-weight:800}
 .rtres{font-family:var(--mono);font-size:44px;line-height:1.6}
 
+/* game */
+.slide.game{flex-direction:row;align-items:center;gap:70px}
+.gleft{width:900px;flex:none}.gside{flex:1}
+.tv{position:relative;width:900px;height:506px;border-radius:24px;overflow:hidden;border:3px solid #2a3560;background:#000}
+.tv .yt,.tv iframe{position:absolute;inset:0;width:100%;height:100%}
+.cover{position:absolute;inset:0;background:#0b1126;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-size:32px;font-weight:700;z-index:2;text-align:center;padding:30px}
+.cover.hide{display:none}.cover a{color:var(--cyan)}
+.badge{position:absolute;top:16px;left:16px;z-index:3;background:var(--red);padding:6px 16px;border-radius:30px;font-size:22px;font-weight:800;display:none}.badge.on{display:block}
+.timerwrap{height:10px;background:#1c2650;border-radius:6px;margin-top:14px;overflow:hidden}.timer{height:100%;width:0;background:var(--amber)}
+.signs{display:flex;gap:30px;margin-bottom:34px}
+.sg{flex:1;padding:26px 10px;border-radius:24px;font-size:42px;font-weight:900;text-align:center;border:4px solid;transition:all .4s}
+.sg.g{color:var(--green)}.sg.r{color:var(--red)}
+.game.rev[data-v="g"] .sg.r,.game.rev[data-v="r"] .sg.g{opacity:.15;transform:scale(.9)}
+.game.rev[data-v="g"] .sg.g{background:var(--green);color:#04060d;box-shadow:0 0 50px #34f59b88}
+.game.rev[data-v="r"] .sg.r{background:var(--red);color:#fff;box-shadow:0 0 50px #ff3b4e88}
+.verdict{display:none}.game.rev .verdict{display:block}.game.rev .revbtn{display:none}
+.verdict h3{font-size:46px;font-weight:900;margin-bottom:8px}
+.verdict .tags{font-family:var(--mono);font-size:26px;color:var(--amber);margin-bottom:16px}
+.verdict p{font-size:32px;line-height:1.35;color:#d7def3}
+#toast{position:fixed;left:50%;top:30px;transform:translateX(-50%);background:#0b1126;border:2px solid var(--amber);border-radius:30px;padding:8px 24px;font-size:20px;z-index:120;display:none}
 /* sources */
 .srcs{columns:2;column-gap:70px;font-size:25px;line-height:1.35}
 .srcs li{break-inside:avoid;margin:0 0 18px 0;color:#cfd7ee}
@@ -411,19 +431,6 @@ input[type=range]::-moz-range-thumb{width:46px;height:46px;border-radius:50%;bac
     <p class="lead in" style="--d:.8s;margin-top:40px">Add fast tempo (+5–10 km/h) and aggressive genres (erratic steering, tailgating, fewer glances at road signs) and the risk <b class="hr">multiplies</b>.</p>
   </section>
 
-  <!-- 13 GUESS -->
-  <section class="slide center">
-    <div class="kicker in">Your turn · guess</div>
-    <h2 class="in" style="--d:.1s;font-size:64px">Ben-Gurion University put <b class="hl">17–18-year-old</b> drivers<br>on the road with <b class="hl">their own favourite playlists.</b><br>What % made at least one serious driving error?</h2>
-    <div class="opts in" style="--d:.4s" id="opts">
-      <button class="opt" onclick="guess(this,0)">25%</button>
-      <button class="opt" onclick="guess(this,0)">50%</button>
-      <button class="opt" onclick="guess(this,0)">75%</button>
-      <button class="opt" data-ok="1" onclick="guess(this,1)">98%</button>
-    </div>
-    <div class="reveal" id="reveal">&nbsp;</div>
-  </section>
-
   <!-- 14 RESULTS -->
   <section class="slide dense">
     <div class="kicker in">The Ben-Gurion study · Brodsky & Slor</div>
@@ -440,28 +447,20 @@ input[type=range]::-moz-range-thumb{width:46px;height:46px;border-radius:50%;bac
     <div class="src">Brodsky & Slor, Ben-Gurion University; APS; Youth for Road Safety; Walla</div>
   </section>
 
-  <!-- 15 REACTION (optional) -->
-  <section class="slide">
-    <div class="kicker in">Bonus challenge · volunteer needed</div>
-    <h2 class="in" style="--d:.1s">Brake lights! <em>How fast are you?</em></h2>
-    <div class="rt in" style="--d:.3s">
-      <div class="carback" id="car" onclick="rtClick()">
-        <div class="win"></div><div class="bl l"></div><div class="bl r"></div><div class="plate">MUSIC-12</div>
-        <div class="msg" id="rtmsg">Pick a round →</div>
-      </div>
-      <div>
-        <div style="display:flex;flex-direction:column;gap:20px;margin-bottom:40px">
-          <button class="btn" style="--c:var(--cyan)" onclick="rtStart(false)">Round 1 · 🔇 silence</button>
-          <button class="btn" style="--c:var(--red)" onclick="rtStart(true)">Round 2 · 🔊 140 BPM</button>
-        </div>
-        <div class="rtres" id="rtres">Silence: —<br>140 BPM: —</div>
-        <p style="font-size:24px;color:var(--dim);margin-top:20px;max-width:560px">Click the car the moment the brake lights turn red. A fun classroom demo, not a scientific test.</p>
-      </div>
+  <!-- GAME INTRO -->
+  <section class="slide center">
+    <div class="kicker in">Game time · the playlist test</div>
+    <h2 class="in" style="--d:.1s">8 clips. <em>You are the driver.</em></h2>
+    <p class="lead in" style="--d:.3s">After each clip, raise your sign:</p>
+    <div class="signs in" style="--d:.5s;width:1100px;margin-top:30px">
+      <div class="sg g" style="background:var(--green);color:#04060d">👍 HELPS driving</div>
+      <div class="sg r" style="background:var(--red);color:#fff">👎 HURTS driving</div>
     </div>
+    <p class="lead in" style="--d:.8s;margin-top:40px;font-size:36px">Think like the research: <b class="hl">tempo</b> · <b class="hr">volume</b> · <b style="color:var(--violet)">genre</b> · <b class="hg">is it a favourite?</b></p>
   </section>
 
   <!-- 16 SUMMARY -->
-  <section class="slide dense">
+  <section class="slide dense" id="summary">
     <div class="kicker in">Summary & conclusions</div>
     <h2 class="in" style="--d:.1s">It's not <em>if</em> you listen. It's <em>how.</em></h2>
     <div class="row">
@@ -471,31 +470,6 @@ input[type=range]::-moz-range-thumb{width:46px;height:46px;border-radius:50%;bac
       <div class="card in" style="--d:.7s;--c:var(--green)"><div class="ic">🔰</div><h3>Experience</h3><p>Seasoned drivers filter it out. <b>Novices and teens</b> can't yet.</p></div>
     </div>
     <p class="lead in" style="--d:.9s;margin-top:40px">Car crashes remain a <b class="hr">leading cause of death among young adults</b>. In a world of infotainment screens and endless streaming, many drivers still underestimate the mental load of “just music”.</p>
-  </section>
-
-  <!-- 17 RULES -->
-  <section class="slide">
-    <div class="kicker in">So what do we do?</div>
-    <h2 class="in" style="--d:.1s">Our 5 rules for the road 🛣️</h2>
-    <ul class="pts" style="--c:var(--green);font-size:44px">
-      <li class="in" style="--d:.2s"><b>Turn it down:</b> stay well below 80 dB so you can hear sirens and horns.</li>
-      <li class="in" style="--d:.35s"><b>Pick calm:</b> songs around 60–80 BPM, like your resting heart rate.</li>
-      <li class="in" style="--d:.5s"><b>Beware the hype songs:</b> your favourites feel great and distract the most.</li>
-      <li class="in" style="--d:.65s"><b>Traffic gets heavy? Music goes off.</b> That's what experienced drivers do.</li>
-      <li class="in" style="--d:.8s"><b>Don't trust the buzz:</b> music's alertness boost fades after 15–25 minutes.</li>
-    </ul>
-  </section>
-
-  <!-- 18 LEARNED -->
-  <section class="slide dense">
-    <div class="kicker in">Reflection</div>
-    <h2 class="in" style="--d:.1s">What we learned along the way</h2>
-    <div class="row">
-      <div class="card in" style="--d:.3s;--c:var(--cyan)"><div class="ic">🧠</div><h3>The science</h3><p>How music affects <b>heart rate, mental workload, reaction time and speed control</b>, and why teen drivers face special risks.</p></div>
-      <div class="card in" style="--d:.45s;--c:var(--amber)"><div class="ic">📚</div><h3>Research skills</h3><p>Evaluating scientific literature, synthesising meta-analytic data, <b>working with sources and citations</b>, and teamwork under pressure.</p></div>
-      <div class="card in" style="--d:.6s;--c:var(--violet)"><div class="ic">🤖</div><h3>AI as a tool</h3><p>We used ChatGPT to organise ideas and polish our English. AI is <b>a tool, not a replacement for thinking</b>. We checked and corrected everything.</p></div>
-      <div class="card in" style="--d:.75s;--c:var(--green)"><div class="ic">🪪</div><h3>For real life</h3><p>We used to think music in the car was harmless fun. Now, as we get our licences: <b>volume down, calm playlist, eyes on the road.</b></p></div>
-    </div>
   </section>
 
   <!-- 19 SOURCES -->
@@ -534,10 +508,11 @@ input[type=range]::-moz-range-thumb{width:46px;height:46px;border-radius:50%;bac
   <button class="nav n" onclick="go(1)" aria-label="Next">›</button>
 </div></div>
 
-<div id="notes"></div>
+<div id="notes"></div><div id="toast"></div>
 <div id="help" onclick="this.style.display='none'"><div>
   <kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd> next &nbsp;·&nbsp; <kbd>←</kbd><kbd>PgUp</kbd> back<br>
   <kbd>F</kbd> fullscreen &nbsp;·&nbsp; <kbd>N</kbd> speaker notes &nbsp;·&nbsp; <kbd>M</kbd> mute<br>
+  <kbd>P</kbd> replay clip &nbsp;·&nbsp; <kbd>[</kbd><kbd>]</kbd> move clip start ±2s<br>
   <kbd>Home</kbd> first slide &nbsp;·&nbsp; <kbd>End</kbd> last slide &nbsp;·&nbsp; <kbd>H</kbd> this help
 </div></div>
 
@@ -547,6 +522,20 @@ var stage=document.getElementById('stage');
 function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
 addEventListener('resize',fit);fit();
 
+/* The 8 game clips. v=YouTube id, s=start second, r: g=helps, r=hurts.
+   Verdicts apply the project's findings to each song; BPM values are approximate. */
+var CLIP_SECONDS=20;
+var SONGS=[
+ {t:"Weightless · Marconi Union",tag:"ambient · ~60 BPM",v:"UfcAVejslrU",s:60,r:"g",why:"Calm and close to the <b>resting heart rate (60–80 BPM)</b>. It keeps you steady without overloading your brain."},
+ {t:"Thunderstruck · AC/DC",tag:"hard rock · ~134 BPM",v:"v2AC41dglnM",s:30,r:"r",why:"An <b>aggressive genre over 120 BPM</b>: higher heart rate, tailgating, and <b>+5–10 km/h</b> without noticing."},
+ {t:"Take Five · Dave Brubeck",tag:"jazz · irregular 5/4 rhythm",v:"-DHuW1h1wHw",s:22,r:"r",why:"Surprise! It sounds relaxed, but <b>complex jazz with an irregular rhythm</b> demands mental processing that competes with driving."},
+ {t:"Lo-fi beat",tag:"instrumental · slow & simple",v:"CLeZyIID9Bo",s:60,r:"g",why:"<b>Simple, slow and instrumental</b>: this kind of music creates far fewer cognitive distractions."},
+ {t:"Blinding Lights · The Weeknd",tag:"pop · ~171 BPM",v:"fHI8X4OXluQ",s:13,r:"r",why:"Far above <b>120 BPM</b>: over-arousal, and drivers try to <b>match their speed to the beat</b>."},
+ {t:"Clair de Lune · Debussy",tag:"calm piano · instrumental",v:"WNcsUNKlAKw",s:5,r:"g",why:"<b>Calm instrumental background music</b>, like the kind that reduced deficient driving by <b>20%</b> in the Ben-Gurion study."},
+ {t:"Enter Sandman · Metallica",tag:"heavy metal · ~123 BPM",v:"XZuM4zFg-60",s:55,r:"r",why:"<b>Heavy metal</b> raises heart rate, reduces visual scanning and encourages <b>erratic lane changes</b>."},
+ {t:"Shape of You · Ed Sheeran",tag:"pop hit · ~96 BPM",v:"_dK2tDK9grQ",s:55,r:"r",why:"Trick question! It isn't fast, but a <b>favourite sing-along</b> pulls you from the road into your personal space. <b>98%</b> of teens made errors with their own playlists."}
+];
+document.getElementById('summary').insertAdjacentHTML('beforebegin',SONGS.map(function(s,i){return '<section class="slide game" data-song="'+i+'" data-v="'+s.r+'"><div class="gleft"><div class="tv"><div class="yt"></div><div class="badge">● PLAYING</div><div class="cover"><div style="font-size:90px">🎧</div><div class="hint">Loading clip…</div></div></div><div class="timerwrap"><div class="timer"></div></div><button class="btn ghost again" style="margin-top:20px;font-size:26px;padding:12px 30px">▶ Play again</button></div><div class="gside"><div class="kicker">The playlist test · <b>clip '+(i+1)+' / '+SONGS.length+'</b></div><h2 style="font-size:72px">Helps or hurts?</h2><div class="signs"><div class="sg g">👍 HELPS</div><div class="sg r">👎 HURTS</div></div><button class="btn revbtn" style="--c:var(--amber)">Reveal answer</button><div class="verdict"><h3>'+s.t+'</h3><div class="tags">'+s.tag+'</div><p>'+s.why+'</p></div></div></section>';}).join(''));
 var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0;
 var NOTES=[
  "<b>Opening (speaker 1).</b> Wait a second on the title. \"Imagine you just got your licence. Friday night, your favourite playlist, volume all the way up. What could go wrong?\" Introduce the group and the question.",
@@ -561,15 +550,14 @@ var NOTES=[
  "<b>Q3 Experience.</b> Dr. Ünal from Groningen: experienced drivers aged 25 to 35 have routines; they filter out the music or switch it off in heavy traffic. Novices don't have that yet. Possible hand-off.",
  "<b>Q4 Tempo.</b> Explain BPM. Click 70 BPM: calm heart, needle stays near 50. Then 140 BPM: heart races, needle creeps to 55 to 60, which is the +5 to 10 km/h from the research. Click the button again to stop.",
  "<b>Q5 Teens.</b> Three reasons: weaker visual processing while listening, loud energetic playlists at 120 to 130 dB, and no driving experience to regulate themselves.",
- "<b>Guess.</b> Let the class shout answers, then click one. Wrong answers fade; 98% lights up. Pause for the reaction.",
  "<b>Results.</b> 98% made at least one critical error. About a third got verbal warnings, and 20% needed the instructor to steer or brake. Be fair: even in silence 92% made minor errors, because they're beginners. But calm, specially designed music cut bad driving by 20%. So the type of music is the key.",
- "<b>Optional bonus.</b> Skip with → if time is short. Invite a volunteer: Round 1 in silence, Round 2 with a 140 BPM beat. Compare the times. Remind the class it's a fun demo, not science.",
+ "<b>Game intro.</b> Hand out or point to the signs. Explain: 8 short clips, after each one everybody votes HELPS or HURTS. Each clip plays about 20 seconds and stops by itself.",
  "<b>Summary.</b> Four dials: volume, tempo, genre and choice, experience. Close with the big picture: crashes are a leading cause of death for young adults, and with streaming everywhere this matters more than ever.",
- "<b>Rules.</b> Five practical takeaways that come straight from the research. Invite the class to try one this week.",
- "<b>Reflection.</b> What we learned about the science, research skills, using AI responsibly, and how it changed our own habits as new drivers.",
  "<b>Sources.</b> Ten sources. No need to read them; say they are all cited in the written project.",
  "<b>End.</b> \"Drive safe, turn it down.\" Thank the audience and the teachers, then take questions."
 ];
+(function(){var at=slides.indexOf(document.getElementById('summary'))-SONGS.length;
+  [].splice.apply(NOTES,[at,0].concat(SONGS.map(function(s,i){return "<b>Clip "+(i+1)+": "+s.t+".</b> Let it play (about 20 seconds), ask for signs, count the room, then press → to reveal: <b>"+(s.r==='g'?'HELPS':'HURTS')+"</b>. "+s.why+" Press → again to continue. P replays the clip.";})));})();
 
 function countUp(el){var to=+el.dataset.to,t0=performance.now(),d=1200;
   (function step(t){var p=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);})(t0);}
@@ -586,10 +574,11 @@ function show(i){
   document.getElementById('notes').innerHTML=(cur+1)+'. '+(NOTES[cur]||'');
   stage.style.setProperty('--speed',s.dataset.title?'.6s':'1.4s');
   if(s.querySelector('#bw'))resetBw();
-  if(s.querySelector('#opts'))resetGuess();
+  if(s.dataset.song!=null){s.classList.remove('rev');playClip(+s.dataset.song);}
   try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
 }
-window.go=function(d){unlock();show(cur+d);};
+function reveal(s){s.classList.add('rev');stopClip();if(AC)ding();}
+window.go=function(d){unlock();var s=slides[cur];if(d>0&&s.dataset.song!=null&&!s.classList.contains('rev')){reveal(s);return;}show(cur+d);};
 
 // ---------- audio ----------
 var AC=null,master=null,muted=false;
@@ -677,27 +666,82 @@ function stopTempo(){tempoOn=0;clearInterval(needleTimer);stopBeat();var h=docum
 function resetBw(){var d=document.querySelectorAll('#bw div');d[0].style.flex='100';d[1].style.flex='0';d[1].textContent='';}
 window.bandwidth=function(){unlock();var d=document.querySelectorAll('#bw div');d[0].style.flex='55';d[1].style.flex='45';setTimeout(function(){d[1].textContent='🎵 Music';},500);tone(523,.15,'triangle',.15);tone(659,.15,'triangle',.15,AC&&AC.currentTime+.15);tone(784,.3,'triangle',.15,AC&&AC.currentTime+.3);};
 
-// guess
-function resetGuess(){document.querySelectorAll('#opts .opt').forEach(function(o){o.classList.remove('yes','no');});document.getElementById('reveal').innerHTML='&nbsp;';}
-window.guess=function(el,ok){unlock();document.querySelectorAll('#opts .opt').forEach(function(o){o.classList.add(o.dataset.ok?'yes':'no');});
-  if(ok)ding();else buzz();
-  document.getElementById('reveal').innerHTML=(ok?'✅ Spot on! ':'❌ Not quite. ')+'<b style="color:var(--red)">98%</b> of them made at least one critical driving error.';};
+/* ---------- clip player (YouTube) ---------- */
+var CAN_EMBED=/^https?:$/.test(location.protocol);
+var YTready=false,players={},pending=-1,curSong=-1,fadeTimer=null;
+function startOf(i){var s=SONGS[i];try{var v=localStorage.getItem("clip_"+s.v);if(v!==null)return parseInt(v,10);}catch(e){}return s.s;}
+function songSec(i){return document.querySelector('.slide[data-song="'+i+'"]');}
+function fallback(i,why){
+  var cv=songSec(i).querySelector(".cover");cv.classList.remove("hide");cv.querySelector(".hint").textContent=why;
+  if(!cv.querySelector("a")){var a=document.createElement("a");a.target="_blank";a.rel="noopener";a.textContent="▶ Open the clip on YouTube";cv.appendChild(a);}
+  cv.querySelector("a").href="https://www.youtube.com/watch?v="+SONGS[i].v+"&t="+startOf(i)+"s";
+}
+if(CAN_EMBED){
+  window.onYouTubeIframeAPIReady=function(){YTready=true;if(pending>=0){var p=pending;pending=-1;playClip(p);}warmAll();};
+  var tg=document.createElement("script");tg.src="https://www.youtube.com/iframe_api";tg.onerror=function(){CAN_EMBED=false;};document.head.appendChild(tg);
+}
+/* An ad (content time not moving) stays hidden and muted; the clip length is counted on the song's own time.
+   Warm-up: during the talk every clip loads muted, so YouTube's pre-roll ads play out before the game. */
+var poll=null,phase="idle",lastT=null,waitSince=0;
+function warmAll(){SONGS.forEach(function(s,i){setTimeout(function(){warm(i);},1200*i);});}
+function mk(i,onReady){return new YT.Player(songSec(i).querySelector(".yt"),{videoId:SONGS[i].v,
+  playerVars:{start:startOf(i),playsinline:1,rel:0,controls:0,disablekb:1,iv_load_policy:3,fs:0},
+  events:{onReady:onReady,onError:function(){if(curSong===i){stopPoll();fallback(i,"The clip could not open inside the presentation");}}}});}
+function warm(i){
+  if(players[i]||curSong===i)return;
+  var since=Date.now(),wp=null;
+  players[i]=mk(i,function(e){e.target.mute();if(curSong===i)e.target.seekTo(startOf(i),true);e.target.playVideo();
+    wp=setInterval(function(){var p=players[i];if(curSong===i||Date.now()-since>90000){clearInterval(wp);return;}
+      if(p.getPlayerState()===1&&p.getCurrentTime()>startOf(i)+0.3){clearInterval(wp);p.pauseVideo();p.seekTo(startOf(i),true);}},250);});
+}
+function hint(i,txt){var c=songSec(i).querySelector(".cover");c.classList.remove("hide");c.querySelector(".hint").textContent=txt;}
+function playClip(i){
+  stopClip();curSong=i;
+  if(!CAN_EMBED){fallback(i,"No player here: open the presentation from its web link");return;}
+  if(!YTready){pending=i;return;}
+  var p=players[i];hint(i,"Loading clip…");
+  if(!p)players[i]=mk(i,function(e){if(curSong===i){e.target.mute();e.target.seekTo(startOf(i),true);e.target.playVideo();}});
+  else if(p.seekTo){p.mute();p.seekTo(startOf(i),true);p.playVideo();}
+  phase="wait";lastT=null;waitSince=Date.now();
+  poll=setInterval(function(){tick(i);},200);
+}
+function tick(i){
+  var p=players[i];if(curSong!==i||!p||!p.getCurrentTime)return;
+  var st=startOf(i),t=p.getCurrentTime(),s=p.getPlayerState(),sec=songSec(i);
+  if(phase==="wait"){
+    if(s===1&&lastT!==null&&t>lastT&&t>=st-0.5&&t<st+CLIP_SECONDS){
+      phase="play";p.unMute();p.setVolume(100);
+      sec.querySelector(".cover").classList.add("hide");sec.querySelector(".badge").classList.add("on");
+    }else if(Date.now()-waitSince>40000){stopPoll();try{p.pauseVideo();}catch(e){}fallback(i,"The clip did not start");return;}
+    else if(Date.now()-waitSince>2500){hint(i,"⏳ YouTube is showing a short ad. The clip starts right after");}
+    if(s===2&&Date.now()-waitSince>1500)p.playVideo();
+  }else if(phase==="play"){
+    sec.querySelector(".timer").style.width=(Math.max(0,Math.min(1,(t-st)/CLIP_SECONDS))*100)+"%";
+    if(t>=st+CLIP_SECONDS-1&&!fadeTimer)fadeOut(i);
+  }
+  lastT=t;
+}
+function stopPoll(){clearInterval(poll);poll=null;phase="idle";}
+function fadeOut(i){
+  var p=players[i],v=100;if(!p||!p.setVolume)return;
+  fadeTimer=setInterval(function(){v-=10;if(v<=0){clearInterval(fadeTimer);fadeTimer=null;p.pauseVideo();p.setVolume(100);stopPoll();songSec(i).querySelector(".badge").classList.remove("on");}else p.setVolume(v);},100);
+}
+function stopClip(){
+  stopPoll();clearInterval(fadeTimer);fadeTimer=null;pending=-1;
+  if(curSong>=0){var p=players[curSong];if(p&&p.pauseVideo){try{p.pauseVideo();p.setVolume(100);}catch(e){}}
+    var sec=songSec(curSong);sec.querySelector(".timer").style.width="0";sec.querySelector(".badge").classList.remove("on");}
+  curSong=-1;
+}
+function nudge(d){
+  var s=slides[cur];if(s.dataset.song==null)return;var i=+s.dataset.song,v=Math.max(0,startOf(i)+d);
+  try{localStorage.setItem("clip_"+SONGS[i].v,v);}catch(e){}
+  var t=document.getElementById("toast");t.textContent="Clip starts at "+Math.floor(v/60)+":"+("0"+v%60).slice(-2);t.style.display="block";
+  clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none";},1800);playClip(i);
+}
+document.addEventListener('click',function(e){var s=e.target.closest('.game');if(!s)return;
+  if(e.target.closest('.again'))playClip(+s.dataset.song);else if(e.target.closest('.revbtn'))reveal(s);});
 
-// reaction test
-var rt={state:'idle',loud:false,t0:0,to:null,res:{q:null,l:null}};
-window.rtStart=function(loud){unlock();clearTimeout(rt.to);stopBeat();var car=document.getElementById('car'),m=document.getElementById('rtmsg');
-  car.classList.remove('on');rt.loud=loud;rt.state='wait';m.textContent='Wait for the brake lights…';m.style.color='#fff';
-  if(loud)startBeat(140,null,.7);
-  rt.to=setTimeout(function(){car.classList.add('on');rt.t0=performance.now();rt.state='go';},1800+Math.random()*2500);};
-window.rtClick=function(){var car=document.getElementById('car'),m=document.getElementById('rtmsg');
-  if(rt.state==='wait'){clearTimeout(rt.to);rt.state='idle';stopBeat();m.textContent='Too early! 🚫 Try again';m.style.color='var(--red)';buzz();return;}
-  if(rt.state!=='go')return;
-  var ms=Math.round(performance.now()-rt.t0);rt.state='idle';stopBeat();car.classList.remove('on');
-  rt.res[rt.loud?'l':'q']=ms;m.textContent=ms+' ms';m.style.color=rt.loud?'var(--red)':'var(--cyan)';ding();
-  document.getElementById('rtres').innerHTML='Silence: '+(rt.res.q!=null?rt.res.q+' ms':'—')+'<br>140 BPM: '+(rt.res.l!=null?rt.res.l+' ms':'—');};
-function stopRt(){clearTimeout(rt.to);rt.state='idle';var c=document.getElementById('car');if(c)c.classList.remove('on');}
-
-function stopAll(){stopBeat();stopSiren();stopTempo();stopRt();musicBus=null;
+function stopAll(){stopBeat();stopSiren();stopTempo();stopClip();musicBus=null;
   var r=document.getElementById('musicVol');if(r){r.value=0;}
   var dr=document.getElementById('dbread');if(dr){dr.textContent='50 dB';dr.style.color='var(--green)';}
   var f=document.getElementById('dbfill');if(f)f.style.height='0%';
@@ -713,6 +757,8 @@ document.addEventListener('keydown',function(e){
   else if(k==='f'||k==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();}
   else if(k==='n'||k==='N'){var n=document.getElementById('notes');n.style.display=n.style.display==='block'?'none':'block';}
   else if(k==='m'||k==='M'){unlock();muted=!muted;if(master)master.gain.value=muted?0:.55;}
+  else if(k==='p'||k==='P'){var gs=slides[cur];if(gs.dataset.song!=null)playClip(+gs.dataset.song);}
+  else if(k==='['){nudge(-2);} else if(k===']'){nudge(2);}
   else if(k==='h'||k==='H'||k==='?'){var h=document.getElementById('help');h.style.display=h.style.display==='flex'?'none':'flex';}
 });
 // buttons should not keep focus (space would re-click them)
@@ -723,7 +769,7 @@ document.addEventListener('scroll',function(e){var t=e.target;if(t&&t!==document
 
 var start=parseInt((location.hash||'').slice(1),10);
 slides[0].classList.add('active');show(isNaN(start)?0:start-1);
-window.__dbg={get AC(){return AC;},get master(){return master;},show:show,get cur(){return cur;}};
+window.__dbg={get players(){return players;},get phase(){return phase;},get AC(){return AC;},get master(){return master;},show:show,get cur(){return cur;}};
 })();
 </script>
 </body>
